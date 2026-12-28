@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>AChan AI Studio — Turbo Video Splitter</title>
+<meta name="description" content="ဗီဒီယိုအရှည်ကြီးကို Re-encode မလုပ်ဘဲ Lossless ဖြတ်ပေးတဲ့ Turbo Video Splitter">
+<style>
+:root{
+  --bg:#070b16; --card:#101827; --card2:#0c1322; --border:#1e2a44;
+  --text:#f2f6ff; --muted:#93a4c3; --cyan:#22d3ee; --violet:#8b5cf6;
+  --green:#2dd4bf; --amber:#f59e0b; --red:#f87171;
+  --grad:#4f46e5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif;min-height:100vh}
+header{background:#070b16;
+  border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:24px;height:24px;stroke:#fff}
+.brand{flex:1;min-width:0}
+.brand b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{background:#229ed9;color:#fff;text-decoration:none;font-weight:700;font-size:13px;
+  padding:8px 16px;border-radius:999px;flex:none}
+main{max-width:760px;margin:0 auto;padding:22px 14px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px 20px;
+  }
+.hero-icon{width:74px;height:74px;margin:4px auto 14px;border-radius:20px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;}
+.hero-icon svg{width:40px;height:40px;stroke:#fff}
+h1{text-align:center;font-size:30px;letter-spacing:.2px}
+.sub{text-align:center;color:var(--muted);line-height:1.75;margin:10px auto 20px;max-width:560px;font-size:15px}
+.drop{border:2px dashed #155e75;border-radius:18px;background:var(--card2);padding:34px 16px;text-align:center;
+  cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--cyan);background:#0b1a2e}
+.drop svg{width:46px;height:46px;stroke:var(--cyan)}
+.drop .big{font-size:18px;font-weight:700;margin-top:10px}
+.drop .small{color:var(--muted);margin-top:5px;font-size:14px}
+.badge{display:inline-block;margin-top:14px;background:#13233f;border:1px solid var(--border);
+  color:#bcd2f5;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.demo-btn{display:block;width:100%;margin-top:14px;background:transparent;color:var(--text);
+  border:1px solid var(--border);border-radius:14px;padding:13px;font-size:15px;font-weight:600;cursor:pointer}
+.demo-btn:hover{border-color:var(--violet)}
+.features{margin-top:20px;display:grid;gap:10px}
+.features div{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.6}
+.features b{color:var(--text)}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.7}
+.hidden{display:none!important}
+.demo-banner{background:#2a1e05;border:1px solid #92600a;color:#fcd34d;border-radius:14px;
+  padding:13px 16px;font-size:14px;line-height:1.7;margin-bottom:16px}
+.file-head{display:flex;align-items:flex-start;gap:14px}
+.thumb{width:104px;height:64px;border-radius:12px;background:#1e3a5f;
+  display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;position:relative;overflow:hidden}
+.thumb video{width:100%;height:100%;object-fit:cover}
+.file-name{flex:1;min-width:0;font-weight:700;font-size:16px;word-break:break-all;line-height:1.5}
+.change-btn{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;
+  padding:7px 14px;cursor:pointer;font-weight:600;flex:none}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.meta div{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.meta span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.meta b{font-size:16px}
+.meter-wrap{margin-top:16px}
+.meter-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.meter{height:10px;border-radius:99px;background:#1b2740;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.engine{margin-top:16px;background:#052e2b;border:1px solid #0f766e;border-radius:14px;padding:13px 16px;
+  color:#99f6e4;font-size:14px;line-height:1.7}
+.engine b{color:#5eead4}
+h2{font-size:20px;margin:26px 0 6px;line-height:1.6}
+.h2sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:14px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.presets{grid-template-columns:repeat(5,1fr)}}
+.preset{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:16px;
+  padding:15px 8px;cursor:pointer;text-align:center}
+.preset:hover{border-color:var(--cyan)}
+.preset.sel{background:var(--grad);border-color:transparent;}
+.preset b{font-size:17px;display:block}
+.preset span{font-size:12.5px;color:var(--muted);display:block;margin-top:4px}
+.preset.sel span{color:#e0e7ff}
+.custom{display:flex;gap:10px;margin-top:12px}
+.custom input{flex:1;background:var(--card2);border:1px solid var(--border);color:var(--text);
+  border-radius:14px;padding:13px 15px;font-size:16px;min-width:0}
+.custom button{background:var(--grad);border:none;color:#fff;font-weight:700;border-radius:14px;
+  padding:13px 20px;cursor:pointer;font-size:15px;flex:none}
+.summary{margin-top:18px;background:#131c33;border:1px solid #2b3c63;border-radius:16px;
+  padding:15px 18px;display:flex;align-items:center;gap:16px;line-height:1.7;font-size:14.5px}
+.summary .count{font-size:30px;font-weight:800;color:#818cf8;flex:none;text-align:center;line-height:1.1}
+.summary .count small{display:block;font-size:12px;color:var(--muted)}
+.bulk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.bulk button{border-radius:14px;padding:14px 8px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-zip{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-all{background:var(--grad);border:none;color:#fff}
+.bulk button:disabled{opacity:.45;cursor:wait}
+.progress{height:12px;background:#1b2740;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress i{display:block;height:100%;width:0;background:var(--grad)}
+.progress-label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.part{display:flex;align-items:center;gap:13px;background:var(--card2);border:1px solid var(--border);
+  border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.part .num{width:46px;height:46px;border-radius:13px;background:#1b2740;display:flex;align-items:center;
+  justify-content:center;font-size:19px;font-weight:800;flex:none}
+.part .info{flex:1;min-width:0}
+.part .info b{font-size:15.5px}
+.part .info span{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.55}
+.ready{color:var(--green);font-weight:700;font-size:12.5px}
+.icon-btn{background:#1b2740;border:1px solid var(--border);color:var(--text);width:42px;height:42px;
+  border-radius:12px;cursor:pointer;font-size:17px;flex:none}
+.dl-btn{background:var(--grad);border:none;color:#fff;font-weight:700;border-radius:12px;
+  padding:11px 15px;cursor:pointer;font-size:14px;flex:none}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;padding:8px 16px 34px}
+footer b{color:var(--text)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:flex;align-items:center;
+  justify-content:center;padding:16px}
+.modal .box{width:min(920px,100%)}
+.modal video{width:100%;max-height:80vh;background:#000;border-radius:14px}
+.modal .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;
+  border:1px solid var(--border);padding:12px 20px;border-radius:12px;z-index:60;font-size:14.5px;
+  max-width:92vw;text-align:center;line-height:1.6;}
+.err{background:#2b0d12;border:1px solid #9f1239;color:#fda4af;border-radius:14px;padding:13px 16px;
+  font-size:14.5px;line-height:1.75;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 19M8.1 16.1 20 5"/></svg></div>
+  <div class="brand"><b>AChan AI Studio</b><span>ဗီဒီယိုအရှည်ကြီးတွေကို 1.5 GB အထိ အမြန်ဖြတ်ပေးသည်</span></div>
+</header>
+
+<main>
+  <section class="card" id="uploadCard">
+    <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M7 5l2.5 4M12 5l2.5 4M17 5l2.5 4"/></svg></div>
+    <h1>Turbo Video Splitter</h1>
+    <p class="sub">ဗီဒီယိုအရှည်ကြီးကို ၁ မိနစ်ကနေ ၁၀ မိနစ်စီ အပိုင်းတွေ ဖြတ်ပြီး
+      1, 2, 3 … အစဉ်လိုက် နာမည်ပေးကာ Download ဆွဲနိုင်ပါတယ်။</p>
+
+    <div class="drop" id="dropZone" role="button" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <div class="big">ဗီဒီယိုဖိုင်ကို ဒီနေရာမှာ ထည့်ပေးပါ</div>
+      <div class="small">ဒါမှမဟုတ် နှိပ်ပြီး ဖိုင်ရွေးပါ</div>
+      <span class="badge">MP4 / MOV / M4V • 1.5 GB အထိ</span>
+    </div>
+    <input type="file" id="fileInput" accept="video/*,.mkv,.webm" class="hidden">
+    <div class="err hidden" id="errBox"></div>
+
+    <button class="demo-btn" id="demoBtn">▶&nbsp; နမူနာ 1 နာရီစာ ဗီဒီယိုဖြင့် စမ်းကြည့်မည်</button>
+
+    <div class="features">
+      <div><p><b>ချက်ချင်းဖြတ်သည်</b> — Re-encode မလုပ်ဘဲ Lossless Stream Copy ဖြင့်
+        မူရင်း Quality အတိုင်း စက္ကန့်ပိုင်းအတွင်း ဖြတ်ပေးပါသည်။</p></div>
+      <div><p><b>Browser ထဲမှာသာ</b> — Server သို့ မတင်ပါ။ ဖိုင်က ကိုယ့်စက်ထဲမှာပဲ ရှိပါသည်။</p></div>
+      <div><p><b>ZIP တစ်ဖိုင်တည်း</b> — အပိုင်းအားလုံးကို ZIP တစ်ခုတည်းအဖြစ် Download ဆွဲနိုင်ပါသည်။</p></div>
+    </div>
+    <p class="note">အမြန်ဆုံး Turbo ဖြတ်နိုင်ဖို့ MP4 ဖိုင်ကို အကြံပြုပါသည်။<br>
+      MOV / M4V လည်း ရပါသည်။ MKV / WEBM ဆိုရင် MP4 အရင် ပြောင်းပေးပါ။</p>
+  </section>
+
+  <section class="card hidden" id="workCard">
+    <div class="demo-banner hidden" id="demoBanner"><b>DEMO PREVIEW MODE</b><br>
+      ဒါက ၁ နာရီစာ နမူနာပါ။ ဖြတ်ပုံနဲ့ 1, 2, 3 … နာမည်ပေးပုံကို စမ်းကြည့်နိုင်ပါတယ်။
+      တကယ် Download ဆွဲဖို့ဆိုရင် ကိုယ့်ဗီဒီယို ရွေးပေးပါ။</div>
+
+    <div class="file-head">
+      <div class="thumb" id="thumb">MP4</div>
+      <div class="file-name" id="fileName">—</div>
+      <button class="change-btn" id="changeBtn">ပြောင်းမည်</button>
+    </div>
+
+    <div class="meta">
+      <div><span>စုစုပေါင်းအရှည်</span><b id="metaDur">—</b></div>
+      <div><span>ဖိုင်အရွယ်အစား</span><b id="metaSize">—</b></div>
+      <div><span>Resolution</span><b id="metaRes">—</b></div>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="meter-top"><span>1.5 GB Limit</span><span id="meterPct">0%</span></div>
+      <div class="meter"><i id="meterFill" style="width:0%"></i></div>
+      <div class="meter-top" style="margin-top:6px"><span>0 GB</span><span>1.5 GB MAX</span></div>
+    </div>
+
+    <div class="engine"><b> Turbo Lossless MP4 Engine</b><br>
+      အဆင်သင့်ဖြစ်ပါပြီ — Re-encode မလုပ်ဘဲ မူရင်း Quality အတိုင်း စက္ကန့်ပိုင်းအတွင်း ဖြတ်ပေးပါမည်။</div>
+
+    <div class="summary hidden" id="summary"></div>
+
+    <h2>ဒီဗီဒီယိုကို တစ်ပိုင်းလျှင် ဘယ်နှစ်မိနစ်စီ ဖြတ်မှာလဲ?</h2>
+    <p class="h2sub">၁ မိနစ်ကနေ ၁၀ မိနစ်အထိ ရွေးနိုင်ပါတယ်။ ခလုတ်ပေါ်မှာ ရမယ့် အပိုင်းအရေအတွက် ပြထားပါတယ်။
+      ဖြတ်တဲ့နေရာကို အနီးဆုံး Keyframe မှာ ချိန်ညှိပေးလို့ အပိုင်းအရှည် အနည်းငယ် ကွာနိုင်ပါတယ်။</p>
+    <div class="presets" id="presets"></div>
+    <div class="custom">
+      <input type="number" id="customMin" min="0.1" step="0.5" placeholder="ကိုယ်တိုင် သတ်မှတ်မည် — မိနစ် (ဥပမာ 15)">
+      <button id="customBtn">ဖြတ်မည်</button>
+    </div>
+
+    <div id="results" class="hidden">
+      <h2 id="resultsTitle"></h2>
+      <p class="h2sub" id="resultsSub"></p>
+      <div class="bulk">
+        <button class="btn-zip" id="zipBtn"> Download All (ZIP)</button>
+        <button class="btn-all" id="allBtn"> Download All</button>
+      </div>
+      <div class="progress-label hidden" id="progLabel"></div>
+      <div class="progress hidden" id="progWrap"><i id="progFill"></i></div>
+      <div id="partsList"></div>
+      <p class="note"> MP4 Turbo (Lossless) — Keyframe ချိန်ညှိပြီး Stream Copy ဖြတ်တာမို့
+        Quality မကျဘဲ အရမ်းမြန်ပါတယ်။</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>AChan AI Studio</b><br>
+  Burmese AI Tools &amp; Video Creator Utility<br>
+  <span style="font-size:11px">build 2026-12-28c (lite)</span>
+</footer>
+
+<div class="modal hidden" id="previewModal">
+  <div class="box">
+    <div class="bar"><b id="previewTitle">Preview</b>
+      <button class="change-btn" id="previewClose">ပိတ်မည် ✕</button></div>
+    <video id="previewVideo" controls playsinline></video>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ============================================================
+   Turbo Lossless MP4 Engine
+   Parses the MP4/MOV box structure, then builds each part as a
+   new MP4 whose mdat references slices of the original file
+   (Blob parts) — no re-encode, no full-file copy in memory.
+   Split points snap to the nearest video keyframe.
+   ============================================================ */
+const SplitterEngine = (() => {
+  const te = new TextEncoder();
+
+  async function readRange(file, start, end) {
+    return new Uint8Array(await file.slice(start, end).arrayBuffer());
+  }
+  const u32 = (b, o) => (b[o] * 16777216 + (b[o+1] << 16) + (b[o+2] << 8) + b[o+3]) >>> 0;
+  const u64 = (b, o) => u32(b, o) * 4294967296 + u32(b, o + 4);
+  const typeAt = (b, o) => String.fromCharCode(b[o], b[o+1], b[o+2], b[o+3]);
+
+  function parseBoxes(buf, start, end) {
+    const boxes = [];
+    let o = start;
+    while (o + 8 <= end) {
+      let size = u32(buf, o);
+      const type = typeAt(buf, o + 4);
+      let header = 8;
+      if (size === 1) { size = u64(buf, o + 8); header = 16; }
+      else if (size === 0) { size = end - o; }
+      if (size < header || o + size > end + 8) break;
+      boxes.push({ type, start: o, size, header, content: o + header, end: o + size });
+      o += size;
+    }
+    return boxes;
+  }
+  const child = (boxes, t) => boxes.find(b => b.type === t) || null;
+  const children = (buf, box) => parseBoxes(buf, box.content, box.end);
+  const raw = (buf, box) => buf.slice(box.start, box.end);
+
+  function writeU32(arr, o, v) {
+    arr[o] = (v >>> 24) & 255; arr[o+1] = (v >>> 16) & 255;
+    arr[o+2] = (v >>> 8) & 255; arr[o+3] = v & 255;
+  }
+  function writeU64(arr, o, v) {
+    writeU32(arr, o, Math.floor(v / 4294967296));
+    writeU32(arr, o + 4, v >>> 0);
+  }
+  function makeBox(type, content) {
+    const out = new Uint8Array(8 + content.length);
+    writeU32(out, 0, out.length);
+    out.set(te.encode(type), 4);
+    out.set(content, 8);
+    return out;
+  }
+  function fullBox(type, version, flags, content) {
+    const body = new Uint8Array(4 + content.length);
+    body[0] = version;
+    body[1] = (flags >> 16) & 255; body[2] = (flags >> 8) & 255; body[3] = flags & 255;
+    body.set(content, 4);
+    return makeBox(type, body);
+  }
+  function concat(parts) {
+    let len = 0; for (const p of parts) len += p.length;
+    const out = new Uint8Array(len);
+    let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  }
+  function u32ArrayBox(type, version, headerU32s, values) {
+    const body = new Uint8Array(4 + headerU32s.length * 4 + values.length * 4);
+    body[0] = version;
+    let o = 4;
+    for (const v of headerU32s) { writeU32(body, o, v); o += 4; }
+    for (let i = 0; i < values.length; i++) { writeU32(body, o, values[i] >>> 0); o += 4; }
+    return makeBox(type, body);
+  }
+
+  /* ---------- parsing ---------- */
+
+  async function parseFile(file) {
+    // scan top-level boxes without loading media data
+    const top = [];
+    let offset = 0;
+    while (offset + 8 <= file.size) {
+      const head = await readRange(file, offset, Math.min(offset + 16, file.size));
+      let size = u32(head, 0);
+      const type = typeAt(head, 4);
+      let header = 8;
+      if (size === 1) { size = u64(head, 8); header = 16; }
+      else if (size === 0) { size = file.size - offset; }
+      if (size < header) break;
+      top.push({ type, start: offset, size, header });
+      offset += size;
+      if (top.length > 64) break;
+    }
+    const ftypBox = top.find(b => b.type === 'ftyp');
+    const moovBox = top.find(b => b.type === 'moov');
+    if (top.some(b => b.type === 'moof'))
+      throw new Error('FRAGMENTED');
+    if (!moovBox) throw new Error('NOT_MP4');
+    if (moovBox.size > 400 * 1024 * 1024) throw new Error('MOOV_TOO_BIG');
+
+    let ftyp = ftypBox ? await readRange(file, ftypBox.start, ftypBox.start + ftypBox.size) : null;
+    const major = ftyp ? typeAt(ftyp, 8) : '';
+    if (!ftyp || major.startsWith('qt')) {
+      // normalize to a widely compatible MP4 brand
+      const body = concat([te.encode('isom'), new Uint8Array([0,0,2,0]),
+        te.encode('isom'), te.encode('iso2'), te.encode('avc1'), te.encode('mp41')]);
+      ftyp = makeBox('ftyp', body);
+    }
+    const moov = await readRange(file, moovBox.start, moovBox.start + moovBox.size);
+    const moovChildren = parseBoxes(moov, 8, moov.length);
+
+    const mvhdBox = child(moovChildren, 'mvhd');
+    if (!mvhdBox) throw new Error('NOT_MP4');
+    const mvhdVer = moov[mvhdBox.content];
+    const movieTimescale = u32(moov, mvhdBox.content + (mvhdVer === 1 ? 20 : 12));
+    const mvhdRaw = raw(moov, mvhdBox);
+
+    const tracks = [];
+    for (const trakBox of moovChildren.filter(b => b.type === 'trak')) {
+      const t = parseTrack(moov, trakBox);
+      if (t && t.count > 0 && t.handler !== 'hint') tracks.push(t);
+    }
+    if (!tracks.length) throw new Error('NO_TRACKS');
+    for (const t of tracks) {
+      if (t.encrypted) throw new Error('ENCRYPTED');
+    }
+    const video = tracks.find(t => t.handler === 'vide') || null;
+    let durationSec = 0;
+    for (const t of tracks) durationSec = Math.max(durationSec, t.endSec);
+    return {
+      file, ftyp, mvhdRaw, mvhdVer, movieTimescale, tracks, video,
+      durationSec,
+      width: video ? video.width : 0,
+      height: video ? video.height : 0,
+    };
+  }
+
+  function parseTrack(moov, trakBox) {
+    const trakKids = children(moov, trakBox);
+    const tkhdBox = child(trakKids, 'tkhd');
+    const mdiaBox = child(trakKids, 'mdia');
+    if (!tkhdBox || !mdiaBox) return null;
+    const mdiaKids = children(moov, mdiaBox);
+    const mdhdBox = child(mdiaKids, 'mdhd');
+    const hdlrBox = child(mdiaKids, 'hdlr');
+    const minfBox = child(mdiaKids, 'minf');
+    if (!mdhdBox || !hdlrBox || !minfBox) return null;
+    const minfKids = children(moov, minfBox);
+    const stblBox = child(minfKids, 'stbl');
+    if (!stblBox) return null;
+    const stblKids = children(moov, stblBox);
+    const stsdBox = child(stblKids, 'stsd');
+    const sttsBox = child(stblKids, 'stts');
+    const stszBox = child(stblKids, 'stsz');
+    const stscBox = child(stblKids, 'stsc');
+    const stcoBox = child(stblKids, 'stco') || child(stblKids, 'co64');
+    if (!stsdBox || !sttsBox || !stszBox || !stscBox || !stcoBox) return null;
+
+    const handler = typeAt(moov, hdlrBox.content + 8);
+    const mdhdVer = moov[mdhdBox.content];
+    const timescale = u32(moov, mdhdBox.content + (mdhdVer === 1 ? 20 : 12));
+    const tkhdVer = moov[tkhdBox.content];
+    const width = Math.round(u32(moov, tkhdBox.end - 8) / 65536);
+    const height = Math.round(u32(moov, tkhdBox.end - 4) / 65536);
+
+    // sample sizes
+    const constSize = u32(moov, stszBox.content + 4);
+    const count = u32(moov, stszBox.content + 8);
+    const sizes = new Uint32Array(count);
+    for (let i = 0; i < count; i++)
+      sizes[i] = constSize || u32(moov, stszBox.content + 12 + i * 4);
+
+    // decode times + durations from stts
+    const dts = new Float64Array(count);
+    const dur = new Float64Array(count);
+    {
+      const entries = u32(moov, sttsBox.content + 4);
+      let idx = 0, t = 0;
+      for (let e = 0; e < entries; e++) {
+        const c = u32(moov, sttsBox.content + 8 + e * 8);
+        const d = u32(moov, sttsBox.content + 12 + e * 8);
+        for (let i = 0; i < c && idx < count; i++, idx++) {
+          dts[idx] = t; dur[idx] = d; t += d;
+        }
+      }
+    }
+    // composition offsets from ctts
+    const ctts = new Float64Array(count);
+    const cttsBox = child(stblKids, 'ctts');
+    if (cttsBox) {
+      const ver = moov[cttsBox.content];
+      const entries = u32(moov, cttsBox.content + 4);
+      let idx = 0;
+      for (let e = 0; e < entries; e++) {
+        const c = u32(moov, cttsBox.content + 8 + e * 8);
+        let off = u32(moov, cttsBox.content + 12 + e * 8);
+        if (ver === 1 && off >= 2147483648) off -= 4294967296;
+        for (let i = 0; i < c && idx < count; i++, idx++) ctts[idx] = off;
+      }
+    }
+    const cts = new Float64Array(count);
+    let minCts = Infinity, maxEnd = 0;
+    for (let i = 0; i < count; i++) {
+      cts[i] = dts[i] + ctts[i];
+      if (cts[i] < minCts) minCts = cts[i];
+      maxEnd = Math.max(maxEnd, cts[i] + dur[i]);
+    }
+    // sync samples
+    const stssBox = child(stblKids, 'stss');
+    const sync = new Uint8Array(count).fill(1);
+    if (stssBox) {
+      sync.fill(0);
+      const entries = u32(moov, stssBox.content + 4);
+      for (let e = 0; e < entries; e++) {
+        const n = u32(moov, stssBox.content + 8 + e * 4);
+        if (n >= 1 && n <= count) sync[n - 1] = 1;
+      }
+    }
+    // chunk offsets + sample-to-chunk -> per-sample file offset & desc index
+    const offsets = new Float64Array(count);
+    const descIdx = new Uint32Array(count).fill(1);
+    {
+      const is64 = stcoBox.type === 'co64';
+      const chunkCount = u32(moov, stcoBox.content + 4);
+      const chunkOff = new Float64Array(chunkCount);
+      for (let i = 0; i < chunkCount; i++)
+        chunkOff[i] = is64 ? u64(moov, stcoBox.content + 8 + i * 8)
+                           : u32(moov, stcoBox.content + 8 + i * 4);
+      const scEntries = [];
+      const scCount = u32(moov, stscBox.content + 4);
+      for (let e = 0; e < scCount; e++) {
+        scEntries.push({
+          first: u32(moov, stscBox.content + 8 + e * 12),
+          per: u32(moov, stscBox.content + 12 + e * 12),
+          desc: u32(moov, stscBox.content + 16 + e * 12),
+        });
+      }
+      let sample = 0;
+      for (let chunk = 1; chunk <= chunkCount && sample < count; chunk++) {
+        let entry = scEntries[0];
+        for (const e of scEntries) if (e.first <= chunk) entry = e;
+        let pos = chunkOff[chunk - 1];
+        for (let s = 0; s < entry.per && sample < count; s++, sample++) {
+          offsets[sample] = pos;
+          descIdx[sample] = entry.desc;
+          pos += sizes[sample];
+        }
+      }
+    }
+    const mediaHeaderBox = minfKids.find(b =>
+      ['vmhd', 'smhd', 'nmhd', 'hmhd'].includes(b.type));
+    const dinfBox = child(minfKids, 'dinf');
+    const stsdRaw = raw(moov, stsdBox);
+    const encrypted = ['encv', 'enca', 'encs'].includes(typeAt(stsdRaw, 16));
+    return {
+      handler, timescale, width, height, count, sizes, dts, dur, cts, ctts,
+      sync, hadStss: !!stssBox, offsets, descIdx, encrypted,
+      tkhdRaw: raw(moov, tkhdBox), tkhdVer,
+      mdhdRaw: raw(moov, mdhdBox), mdhdVer,
+      hdlrRaw: raw(moov, hdlrBox),
+      mediaHeaderRaw: mediaHeaderBox ? raw(moov, mediaHeaderBox) : null,
+      dinfRaw: dinfBox ? raw(moov, dinfBox) : null,
+      stsdRaw,
+      startSec: minCts / timescale,
+      endSec: maxEnd / timescale,
+      ctsMonotonic: (() => {
+        for (let i = 1; i < count; i++) if (cts[i] < cts[i - 1]) return false;
+        return true;
+      })(),
+    };
+  }
+
+  /* ---------- planning ---------- */
+
+  function planParts(info, partSec) {
+    const primary = info.video || info.tracks[0];
+    const ts = primary.timescale;
+    // candidate boundary samples: keyframes of the primary track
+    const syncIdx = [];
+    for (let i = 0; i < primary.count; i++) if (primary.sync[i]) syncIdx.push(i);
+    if (!syncIdx.length || syncIdx[0] !== 0) syncIdx.unshift(0);
+
+    const boundaries = [0]; // sample indices in primary track
+    let prevCtsSec = primary.cts[0] / ts;
+    for (let target = partSec; target < info.durationSec - 0.4; target += partSec) {
+      let best = -1, bestDiff = Infinity;
+      for (const idx of syncIdx) {
+        const sec = primary.cts[idx] / ts;
+        if (sec <= prevCtsSec + 0.4) continue;
+        const diff = Math.abs(sec - target);
+        if (diff < bestDiff) { bestDiff = diff; best = idx; }
+        if (sec > target + partSec) break;
+      }
+      if (best < 0) break;
+      boundaries.push(best);
+      prevCtsSec = primary.cts[best] / ts;
+    }
+    boundaries.push(primary.count);
+
+    const parts = [];
+    for (let p = 0; p < boundaries.length - 1; p++) {
+      const startIdx = boundaries[p], endIdx = boundaries[p + 1];
+      const startSec = p === 0 ? 0 : primary.cts[startIdx] / ts;
+      const endSec = endIdx >= primary.count
+        ? info.durationSec : primary.cts[endIdx] / ts;
+      const selections = [];
+      let estSize = 0;
+      for (const track of info.tracks) {
+        let indices;
+        if (track === primary) {
+          indices = new Uint32Array(endIdx - startIdx);
+          for (let i = startIdx; i < endIdx; i++) indices[i - startIdx] = i;
+        } else {
+          const lo = p === 0 ? -Infinity : startSec * track.timescale;
+          const hi = endIdx >= primary.count ? Infinity : endSec * track.timescale;
+          if (track.ctsMonotonic) {
+            const lower = v => {
+              let a = 0, b = track.count;
+              while (a < b) {
+                const m = (a + b) >> 1;
+                if (track.cts[m] < v) a = m + 1; else b = m;
+              }
+              return a;
+            };
+            const from = lower(lo), to = lower(hi);
+            indices = new Uint32Array(Math.max(0, to - from));
+            for (let i = from; i < to; i++) indices[i - from] = i;
+          } else {
+            const list = [];
+            for (let i = 0; i < track.count; i++)
+              if (track.cts[i] >= lo && track.cts[i] < hi) list.push(i);
+            indices = Uint32Array.from(list);
+          }
+        }
+        if (!indices.length) continue;
+        for (const i of indices) estSize += track.sizes[i];
+        selections.push({ track, indices });
+      }
+      parts.push({
+        index: p + 1, startSec, endSec, durSec: endSec - startSec,
+        selections, estSize,
+      });
+    }
+    return parts;
+  }
+
+  /* ---------- building one part ---------- */
+
+  function patchDuration(rawBox, version, duration, kind) {
+    const out = rawBox.slice();
+    // duration field offset: mvhd/mdhd v1=32 v0=24; tkhd v1=36 v0=28
+    const off = kind === 'tkhd' ? (version === 1 ? 36 : 28)
+                                : (version === 1 ? 32 : 24);
+    if (version === 1) writeU64(out, off, duration);
+    else writeU32(out, off, Math.min(duration, 4294967295));
+    return out;
+  }
+
+  // chunks: [{count, desc, offset}] in sample order; offsets are patched
+  // into the finished moov afterwards, so they may start as 0.
+  // Returns {box, stcoEntriesAt} — byte offset of the stco/co64 entries
+  // inside the trak box.
+  function buildTrackBox(info, sel, chunks, use64, partDurSec) {
+    const { track, indices } = sel;
+    const n = indices.length;
+    const firstDts = track.dts[indices[0]];
+    let minCtsRel = Infinity, maxEndRel = 0;
+    for (const i of indices) {
+      const rel = track.cts[i] - firstDts;
+      if (rel < minCtsRel) minCtsRel = rel;
+      maxEndRel = Math.max(maxEndRel, rel + track.dur[i]);
+    }
+    const trackDurUnits = Math.max(0, Math.round(maxEndRel - minCtsRel));
+
+    // stts (run-length of sample durations)
+    const sttsVals = [];
+    for (let k = 0; k < n; k++) {
+      const i = indices[k];
+      const d = k + 1 < n ? track.dts[indices[k + 1]] - track.dts[i] : track.dur[i];
+      if (sttsVals.length && sttsVals[sttsVals.length - 1] === d)
+        sttsVals[sttsVals.length - 2]++;
+      else sttsVals.push(1, d);
+    }
+    const stts = u32ArrayBox('stts', 0, [sttsVals.length / 2], sttsVals);
+
+    // ctts (only when needed)
+    let cttsBox = null;
+    const cttsVals = [];
+    let needCtts = false, signed = false;
+    for (let k = 0; k < n; k++) {
+      const off = track.ctts[indices[k]];
+      if (off !== 0) needCtts = true;
+      if (off < 0) signed = true;
+      if (cttsVals.length && cttsVals[cttsVals.length - 1] === off)
+        cttsVals[cttsVals.length - 2]++;
+      else cttsVals.push(1, off);
+    }
+    if (needCtts)
+      cttsBox = u32ArrayBox('ctts', signed ? 1 : 0, [cttsVals.length / 2], cttsVals);
+
+    // stss
+    let stssBox = null;
+    if (track.hadStss) {
+      const syncList = [];
+      for (let k = 0; k < n; k++) if (track.sync[indices[k]]) syncList.push(k + 1);
+      if (syncList.length && syncList.length < n)
+        stssBox = u32ArrayBox('stss', 0, [syncList.length], syncList);
+    }
+
+    // stsc — run-length by (samples per chunk, description index)
+    const stscVals = [];
+    chunks.forEach((chunk, ci) => {
+      const last = stscVals.length - 3;
+      if (!stscVals.length || stscVals[last + 1] !== chunk.count ||
+          stscVals[last + 2] !== chunk.desc)
+        stscVals.push(ci + 1, chunk.count, chunk.desc);
+    });
+    const stsc = u32ArrayBox('stsc', 0, [stscVals.length / 3], stscVals);
+
+    // stsz
+    const sizes = new Uint32Array(n);
+    for (let k = 0; k < n; k++) sizes[k] = track.sizes[indices[k]];
+    const stsz = u32ArrayBox('stsz', 0, [0, n], sizes);
+
+    // stco / co64 (values patched in later)
+    let stcoBox;
+    if (use64) {
+      const body = new Uint8Array(8 + chunks.length * 8);
+      writeU32(body, 4, chunks.length);
+      stcoBox = makeBox('co64', body);
+    } else {
+      stcoBox = u32ArrayBox('stco', 0, [chunks.length],
+        new Float64Array(chunks.length));
+    }
+
+    const stbl = makeBox('stbl', concat(
+      [track.stsdRaw, stts, cttsBox, stssBox, stsc, stsz, stcoBox].filter(Boolean)));
+    const minf = makeBox('minf', concat(
+      [track.mediaHeaderRaw, track.dinfRaw, stbl].filter(Boolean)));
+    const mdia = makeBox('mdia', concat([
+      patchDuration(track.mdhdRaw, track.mdhdVer, trackDurUnits),
+      track.hdlrRaw, minf,
+    ]));
+    // edit list: shift presentation so the first frame starts at 0
+    const segDur = Math.round(partDurSec * info.movieTimescale);
+    let elst;
+    if (segDur > 4294967295 || minCtsRel > 2147483647) {
+      const body = new Uint8Array(4 + 20);
+      writeU32(body, 0, 1);
+      writeU64(body, 4, segDur);
+      writeU64(body, 12, Math.max(0, Math.round(minCtsRel)));
+      body[20] = 0; body[21] = 1; // rate integer 1.0
+      elst = fullBox('elst', 1, 0, body);
+    } else {
+      const body = new Uint8Array(4 + 12);
+      writeU32(body, 0, 1);
+      writeU32(body, 4, segDur);
+      writeU32(body, 8, Math.max(0, Math.round(minCtsRel)));
+      body[12] = 0; body[13] = 1; // rate 1.0
+      elst = fullBox('elst', 0, 0, body);
+    }
+    const edts = makeBox('edts', elst);
+    const tkhd = patchDuration(track.tkhdRaw, track.tkhdVer, segDur, 'tkhd');
+    // make sure the track is enabled
+    tkhd[11] |= 1;
+    const box = makeBox('trak', concat([tkhd, edts, mdia]));
+    const stcoEntriesAt = 8 + tkhd.length + edts.length + 8 +
+      track.mdhdRaw.length + track.hdlrRaw.length + 8 +
+      (track.mediaHeaderRaw ? track.mediaHeaderRaw.length : 0) +
+      (track.dinfRaw ? track.dinfRaw.length : 0) + 8 +
+      track.stsdRaw.length + stts.length +
+      (cttsBox ? cttsBox.length : 0) + (stssBox ? stssBox.length : 0) +
+      stsc.length + stsz.length + 8 + 4 + 4;
+    return { box, stcoEntriesAt };
+  }
+
+  function buildPartBlob(info, part) {
+    // Order samples in 1-second windows, grouped by track inside each
+    // window. Consecutive same-track samples form one chunk, so the
+    // chunk table stays tiny and players read long sequential runs
+    // instead of hopping sample by sample (faster preview/seek).
+    const ordered = [];
+    part.selections.forEach((sel, order) => {
+      const { track, indices } = sel;
+      const firstDts = track.dts[indices[0]];
+      for (let k = 0; k < indices.length; k++) {
+        const i = indices[k];
+        const t = (track.dts[i] - firstDts) / track.timescale;
+        ordered.push({
+          sel, k, order, t, bucket: Math.floor(t),
+          desc: track.descIdx[i],
+          offset: track.offsets[i], size: track.sizes[i],
+        });
+      }
+    });
+    ordered.sort((a, b) => a.bucket - b.bucket || a.order - b.order ||
+      a.t - b.t || a.k - b.k);
+    let mdatDataSize = 0;
+    for (const s of ordered) mdatDataSize += s.size;
+    const mdatHeader = mdatDataSize + 8 > 4294967295 ? 16 : 8;
+    const use64 = mdatDataSize + info.ftyp.length + 67108864 > 4294967295;
+
+    // group into chunks (same track + same sample description)
+    const chunksBySel = new Map(part.selections.map(sel => [sel, []]));
+    const chunkSequence = [];
+    let cur = null;
+    for (const s of ordered) {
+      if (!cur || cur.sel !== s.sel || cur.desc !== s.desc) {
+        cur = { sel: s.sel, desc: s.desc, count: 0, bytes: 0, offset: 0 };
+        chunksBySel.get(s.sel).push(cur);
+        chunkSequence.push(cur);
+      }
+      cur.count++;
+      cur.bytes += s.size;
+    }
+
+    // build moov once, then patch chunk offsets in place
+    const mvhd = patchDuration(info.mvhdRaw, info.mvhdVer,
+      Math.round(part.durSec * info.movieTimescale));
+    const trakInfos = part.selections.map(sel =>
+      buildTrackBox(info, sel, chunksBySel.get(sel), use64, part.durSec));
+    const moov = makeBox('moov',
+      concat([mvhd, ...trakInfos.map(t => t.box)]));
+    let pos = info.ftyp.length + moov.length + mdatHeader;
+    for (const chunk of chunkSequence) {
+      chunk.offset = pos;
+      pos += chunk.bytes;
+    }
+    let trakStart = 8 + mvhd.length;
+    part.selections.forEach((sel, si) => {
+      const at = trakStart + trakInfos[si].stcoEntriesAt;
+      chunksBySel.get(sel).forEach((chunk, ci) => {
+        if (use64) writeU64(moov, at + ci * 8, chunk.offset);
+        else writeU32(moov, at + ci * 4, chunk.offset);
+      });
+      trakStart += trakInfos[si].box.length;
+    });
+
+    const mdatHead = new Uint8Array(mdatHeader);
+    if (mdatHeader === 16) {
+      writeU32(mdatHead, 0, 1);
+      mdatHead.set(te.encode('mdat'), 4);
+      writeU64(mdatHead, 8, mdatDataSize + 16);
+    } else {
+      writeU32(mdatHead, 0, mdatDataSize + 8);
+      mdatHead.set(te.encode('mdat'), 4);
+    }
+    // merge consecutive samples that are contiguous in the source file
+    const blobParts = [info.ftyp, moov, mdatHead];
+    let runStart = null, runEnd = null;
+    const flush = () => {
+      if (runStart !== null) blobParts.push(info.file.slice(runStart, runEnd));
+      runStart = runEnd = null;
+    };
+    for (const s of ordered) {
+      if (runEnd !== null && s.offset === runEnd) { runEnd += s.size; }
+      else { flush(); runStart = s.offset; runEnd = s.offset + s.size; }
+    }
+    flush();
+    return new Blob(blobParts, { type: 'video/mp4' });
+  }
+
+  /* ---------- ZIP (store, no compression) ---------- */
+
+  const crcTable = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+  // CRC32 is the slow part of ZIP building (every byte must be read).
+  // A tiny embedded WebAssembly module does it ~5x faster than JS;
+  // the JS loop remains as fallback where WASM is unavailable.
+  const CRC_WASM_B64 =
+    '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' +
+    'AigIiAVfstkMxiTpC7GHfG8vEUxoWKsdYcE9LWa2kEHcdgZx2wG8INKYKhDV74mFsXEftbYG' +
+    'peS/nzPUuOiiyQd4NPkAD46oCZYYmA7huw1qfy09bQiXbGSRAVxj5vRRa2tiYWwc2DBlhU4A' +
+    'YvLtlQZse6UBG8H0CIJXxA/1xtmwZVDptxLquL6LfIi5/N8d3WJJLdoV83zTjGVM1PtYYbJN' +
+    'zlG1OnQAvKPiMLvUQaXfSteV2D1txNGk+/TW02rpaUP82W40RohnrdC4YNpzLQRE5R0DM19M' +
+    'CqrJfA3dPHEFUKpBAicQEAu+hiAMySW1aFezhW8gCdRmuZ/kYc4O+d5emMnZKSKY0LC0qNfH' +
+    'Fz2zWYENtC47XL23rWy6wCCDuO22s7+aDOK2A5rSsXQ5R9Xqr3fSnRUm2wSDFtxzEgtj44Q7' +
+    'ZJQ+am0NqFpqegvPDuSd/wmTJ64ACrGeB31Ekw/w0qMIh2jyAR7+wgZpXVdi98tnZYBxNmwZ' +
+    '5wZrbnYb1P7gK9OJWnraEMxK3Wdv37n5+e++jkO+txfVjrBg6KPW1n6T0aHEwtg4UvLfT/Fn' +
+    'u9FnV7ym3Qa1P0s2skjaKw3YTBsKr/ZKAzZgegRBw+9g31XfZ6jvjm4xeb5pRoyzYcsag2a8' +
+    'oNJvJTbiaFKVdwzMA0cLu7kWAiIvJgVVvju6xSgLvbKSWrQrBGqzXKf/18Ixz9C1i57ZLB2u' +
+    '3luwwmSbJvJj7JyjanUKk20CqQYJnD82DuuFZwdyE1cABYJKv5UUerjiriuxezgbtgybjtKS' +
+    'Db7V5bfv3Hwh39sL1NLThkLi1PH4s91oboPaH80WvoFbJrn24Xewb3dHtxjmWgiIcGoP/8o7' +
+    'BmZcCwER/55lj2muYvjT/2thRc9sFnjiCqDu0g3XVIMETsKzAzlhJmen9xZg0E1HaUnbd24+' +
+    'SmrRrtxa1tlmC99A8DvYN1OuvKnFnrvef8+yR+n/tTAc8r29isK6yjCTs1Omo7QkBTbQupMG' +
+    '180pV95Uv2fZIy56ZrO4SmHEAhtoXZQrbyo3vgu0oY4MwxvfBVqN7wItAEgEbmFtZQALCmNy' +
+    'YzMyLndhc20BKAQAB2J1Zl9wdHIBCGJ1Zl9zaXplAgRpbml0AwxjcmMzMl91cGRhdGUJCgEA' +
+    'By5yb2RhdGEAZwlwcm9kdWNlcnMBDHByb2Nlc3NlZC1ieQEMVWJ1bnR1IGNsYW5nQDIzLjEu' +
+    'OCAoKysyMDI2MTIwMTA3NDAyNSswN2QxZWVkNzgzZjMtMX5leHAxfjIwMjYxMjAxMTk0MDM2' +
+    'LjEwNCkAlAEPdGFyZ2V0X2ZlYXR1cmVzCCsLYnVsay1tZW1vcnkrD2J1bGstbWVtb3J5LW9w' +
+    'dCsWY2FsbC1pbmRpcmVjdC1vdmVybG9uZysKbXVsdGl2YWx1ZSsPbXV0YWJsZS1nbG9iYWxz' +
+    'KxNub250cmFwcGluZy1mcHRvaW50Kw9yZWZlcmVuY2UtdHlwZXMrCHNpZ24tZXh0';
+  let crcWasmPromise = null;
+  function loadCrcWasm() {
+    if (!crcWasmPromise) {
+      crcWasmPromise = (async () => {
+        const bin = atob(CRC_WASM_B64.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const { instance } = await WebAssembly.instantiate(bytes, {});
+        instance.exports.init();
+        return instance.exports;
+      })().catch(() => null);
+    }
+    return crcWasmPromise;
+  }
+  async function crc32OfBlob(blob, onChunk) {
+    const CHUNK = 8 * 1024 * 1024;
+    const wasm = await loadCrcWasm();
+    let crc = 4294967295;
+    if (wasm) {
+      const mem = new Uint8Array(wasm.memory.buffer);
+      const ptr = wasm.buf_ptr();
+      const cap = Math.min(CHUNK, wasm.buf_size());
+      for (let o = 0; o < blob.size; o += cap) {
+        const n = Math.min(cap, blob.size - o);
+        const buf = new Uint8Array(await blob.slice(o, o + n).arrayBuffer());
+        mem.set(buf, ptr);
+        crc = wasm.crc32_update(crc >>> 0, n) >>> 0;
+        if (onChunk) onChunk(Math.min(o + cap, blob.size));
+      }
+    } else {
+      for (let o = 0; o < blob.size; o += CHUNK) {
+        const buf = new Uint8Array(
+          await blob.slice(o, Math.min(o + CHUNK, blob.size)).arrayBuffer());
+        for (let i = 0; i < buf.length; i++)
+          crc = crcTable[(crc ^ buf[i]) & 255] ^ (crc >>> 8);
+        if (onChunk) onChunk(Math.min(o + CHUNK, blob.size));
+      }
+    }
+    return (crc ^ 4294967295) >>> 0;
+  }
+
+  async function zipBlobs(entries, onProgress) {
+    // entries: [{name, blob}]
+    const totalBytes = entries.reduce((a, e) => a + e.blob.size, 0);
+    let doneBytes = 0;
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) |
+      ((Math.floor(now.getSeconds() / 2)) & 31);
+    const dosDate = (((Math.max(0, now.getFullYear() - 1980)) & 127) << 9) |
+      (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+    for (const entry of entries) {
+      const nameBytes = te.encode(entry.name);
+      const size = entry.blob.size;
+      const crc = await crc32OfBlob(entry.blob, (done) => {
+        if (onProgress) onProgress((doneBytes + done) / totalBytes);
+      });
+      doneBytes += size;
+      const zip64 = size >= 4294967295 || offset >= 4294967295;
+      const extra = zip64 ? (() => {
+        const ex = new Uint8Array(4 + 16);
+        ex[0] = 1; ex[1] = 0; ex[2] = 16; ex[3] = 0;
+        writeU64(ex, 4, size); writeU64(ex, 12, size);
+        return ex;
+      })() : new Uint8Array(0);
+      const local = new Uint8Array(30);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, zip64 ? 45 : 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8 names
+      lv.setUint16(8, 0, true);      // store
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, zip64 ? 4294967295 : size, true);
+      lv.setUint32(22, zip64 ? 4294967295 : size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, extra.length, true);
+      parts.push(local, nameBytes, extra, entry.blob);
+
+      const cen = new Uint8Array(46);
+      const cv = new DataView(cen.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 45, true);
+      cv.setUint16(6, zip64 ? 45 : 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, zip64 ? 4294967295 : size, true);
+      cv.setUint32(24, zip64 ? 4294967295 : size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, extra.length, true);
+      cv.setUint32(42, offset >= 4294967295 ? 4294967295 : offset, true);
+      central.push({ cen, nameBytes, extra, offset, size, zip64 });
+      offset += 30 + nameBytes.length + extra.length + size;
+    }
+    const centralStart = offset;
+    let centralSize = 0;
+    for (const c of central) {
+      // central extra also carries the local-header offset when zip64
+      let extra = c.extra;
+      if (c.offset >= 4294967295) {
+        extra = new Uint8Array(4 + 24);
+        extra[0] = 1; extra[2] = 24;
+        writeU64(extra, 4, c.size); writeU64(extra, 12, c.size);
+        writeU64(extra, 20, c.offset);
+        new DataView(c.cen.buffer).setUint16(30, extra.length, true);
+      }
+      parts.push(c.cen, c.nameBytes, extra);
+      centralSize += 46 + c.nameBytes.length + extra.length;
+    }
+    const need64 = centralStart >= 4294967295 || centralSize >= 4294967295 ||
+      entries.length >= 65535;
+    if (need64) {
+      const z64 = new Uint8Array(56);
+      const zv = new DataView(z64.buffer);
+      zv.setUint32(0, 0x06064b50, true);
+      zv.setBigUint64(4, 44n, true);
+      zv.setUint16(12, 45, true); zv.setUint16(14, 45, true);
+      zv.setBigUint64(24, BigInt(entries.length), true);
+      zv.setBigUint64(32, BigInt(entries.length), true);
+      zv.setBigUint64(40, BigInt(centralSize), true);
+      zv.setBigUint64(48, BigInt(centralStart), true);
+      const loc = new Uint8Array(20);
+      const lov = new DataView(loc.buffer);
+      lov.setUint32(0, 0x07064b50, true);
+      lov.setBigUint64(8, BigInt(centralStart + centralSize), true);
+      lov.setUint32(16, 1, true);
+      parts.push(z64, loc);
+    }
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, need64 ? 65535 : entries.length, true);
+    ev.setUint16(10, need64 ? 65535 : entries.length, true);
+    ev.setUint32(12, need64 ? 4294967295 : centralSize, true);
+    ev.setUint32(16, need64 ? 4294967295 : centralStart, true);
+    parts.push(end);
+    if (onProgress) onProgress(1);
+    return new Blob(parts, { type: 'application/zip' });
+  }
+
+  return { parseFile, planParts, buildPartBlob, zipBlobs };
+})();
+</script>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const MAX_BYTES = 1.5 * 1024 * 1024 * 1024;
+  let state = null; // {demo, info, file, durationSec, sizeBytes, name, parts, partSec, blobs:Map}
+  let previewUrl = null, thumbUrl = null;
+
+  const fmtTime = s => {
+    s = Math.max(0, Math.round(s));
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    const mm = String(m).padStart(2, '0'), ss = String(sec).padStart(2, '0');
+    return h > 0 ? `${String(h).padStart(2, '0')}:${mm}:${ss}` : `${mm}:${ss}`;
+  };
+  const fmtDur = s => {
+    s = Math.round(s);
+    const m = Math.floor(s / 60), sec = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+  const fmtSize = b => {
+    if (b >= 1073741824) return (b / 1073741824).toFixed(2) + ' GB';
+    if (b >= 1048576) return (b / 1048576).toFixed(1) + ' MB';
+    if (b >= 1024) return (b / 1024).toFixed(0) + ' KB';
+    return b + ' B';
+  };
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 4200);
+  }
+  function showError(msg) {
+    const e = $('errBox');
+    e.textContent = msg;
+    e.classList.remove('hidden');
+  }
+  function hideError() { $('errBox').classList.add('hidden'); }
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function resetToUpload() {
+    state = null;
+    if (thumbUrl) { URL.revokeObjectURL(thumbUrl); thumbUrl = null; }
+    $('workCard').classList.add('hidden');
+    $('uploadCard').classList.remove('hidden');
+    $('fileInput').value = '';
+    window.scrollTo(0, 0);
+  }
+
+  function showWork() {
+    $('uploadCard').classList.add('hidden');
+    $('workCard').classList.remove('hidden');
+    $('demoBanner').classList.toggle('hidden', !state.demo);
+    $('fileName').textContent = state.name;
+    $('metaDur').textContent = fmtTime(state.durationSec);
+    $('metaSize').textContent = fmtSize(state.sizeBytes);
+    $('metaRes').textContent = state.width ? `${state.width} × ${state.height}` : '—';
+    const pct = Math.min(100, state.sizeBytes / MAX_BYTES * 100);
+    $('meterFill').style.width = pct.toFixed(1) + '%';
+    $('meterPct').textContent = pct.toFixed(1) + '%';
+    $('summary').classList.add('hidden');
+    $('results').classList.add('hidden');
+    renderPresets();
+    window.scrollTo(0, 0);
+  }
+
+  function renderPresets() {
+    const wrap = $('presets');
+    wrap.innerHTML = '';
+    for (let min = 1; min <= 10; min++) {
+      const count = Math.max(1, Math.ceil(state.durationSec / (min * 60) - 1e-9));
+      const btn = document.createElement('button');
+      btn.className = 'preset';
+      btn.dataset.min = min;
+      btn.innerHTML = `<b>${min} မိနစ်</b><span>${count} ပိုင်း ရမည်</span>`;
+      btn.onclick = () => selectPartSeconds(min * 60, min);
+      wrap.appendChild(btn);
+    }
+  }
+
+  const paint = () => new Promise(r =>
+    requestAnimationFrame(() => setTimeout(r, 0)));
+
+  async function selectPartSeconds(partSec, labelMin) {
+    if (!state) return;
+    if (!(partSec > 0)) { toast('မိနစ် အရေအတွက် မှန်မှန် ထည့်ပေးပါ'); return; }
+    state.partSec = partSec;
+    state.blobs = new Map();
+    document.querySelectorAll('.preset').forEach(b =>
+      b.classList.toggle('sel', Number(b.dataset.min) === labelMin));
+    await paint(); // let the button highlight paint before heavy work
+
+    if (state.demo) {
+      const n = Math.max(1, Math.ceil(state.durationSec / partSec - 1e-9));
+      state.parts = Array.from({ length: n }, (_, i) => ({
+        index: i + 1,
+        startSec: i * partSec,
+        endSec: Math.min(state.durationSec, (i + 1) * partSec),
+        durSec: Math.min(partSec, state.durationSec - i * partSec),
+        estSize: state.sizeBytes * Math.min(partSec, state.durationSec - i * partSec) / state.durationSec,
+      }));
+    } else {
+      state.parts = SplitterEngine.planParts(state.info, partSec);
+    }
+    renderSummary(labelMin);
+    renderParts(labelMin);
+  }
+
+  function renderSummary(labelMin) {
+    const n = state.parts.length;
+    const s = $('summary');
+    s.innerHTML = `<div class="count">${n}<small>ပိုင်း</small></div>
+      <div>${labelMin} မိနစ်စီ ဖြတ်ဖို့ ရွေးထားပါတယ်။ စုစုပေါင်း <b>${n} ပိုင်း</b> ရပါမယ်။
+      ဗီဒီယို အရှည် ${fmtTime(state.durationSec)} ဖြစ်ပြီး အပိုင်းတွေကို 1 ကနေ ${n} အထိ
+      အစဉ်လိုက် နာမည်ပေးထားပါတယ်။</div>`;
+    s.classList.remove('hidden');
+  }
+
+  function partBlob(part) {
+    if (!state.blobs.has(part.index))
+      state.blobs.set(part.index, SplitterEngine.buildPartBlob(state.info, part));
+    return state.blobs.get(part.index);
+  }
+
+  function renderParts(labelMin) {
+    $('resultsTitle').textContent = `${labelMin} မိနစ်စီ ဖြတ်ထားသော အပိုင်းများ`;
+    $('resultsSub').textContent =
+      `နာမည်တွေက 1 ကနေ ${state.parts.length} အထိ အစဉ်လိုက်ပါ။ ` +
+      `တစ်ခုချင်း Download နှိပ်ပြီးလည်း ယူနိုင်တယ်၊ အားလုံးကို တစ်ခါတည်းလည်း ယူနိုင်ပါတယ်။`;
+    const list = $('partsList');
+    list.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    for (const part of state.parts) {
+      const row = document.createElement('div');
+      row.className = 'part';
+      row.innerHTML = `
+        <div class="num">${part.index}</div>
+        <div class="info"><b>${part.index}.mp4</b>
+          <span>${fmtTime(part.startSec)} → ${fmtTime(part.endSec)} (${fmtDur(part.durSec)})
+          • ~${fmtSize(part.estSize)} &nbsp;<span class="ready"> အဆင်သင့်</span></span></div>
+        <button class="icon-btn" title="Preview">▶</button>
+        <button class="dl-btn"> Download</button>`;
+      const [previewBtn, dlBtn] = row.querySelectorAll('button');
+      previewBtn.onclick = () => {
+        if (state.demo) { toast('Demo mode မှာ Preview မရပါ — ကိုယ့်ဗီဒီယို ရွေးပေးပါ'); return; }
+        openPreview(part);
+      };
+      dlBtn.onclick = () => {
+        if (state.demo) { toast('Demo mode ပါ — တကယ် Download ဆွဲဖို့ ကိုယ့်ဗီဒီယို ရွေးပေးပါ'); return; }
+        downloadBlob(partBlob(part), `${part.index}.mp4`);
+        toast(`${part.index}.mp4 Download စပါပြီ `);
+      };
+      frag.appendChild(row);
+    }
+    list.appendChild(frag);
+    $('results').classList.remove('hidden');
+    $('results').scrollIntoView({ block: 'start' });
+  }
+
+  function openPreview(part) {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(partBlob(part));
+    $('previewTitle').textContent = `${part.index}.mp4 — Preview`;
+    const v = $('previewVideo');
+    v.src = previewUrl;
+    $('previewModal').classList.remove('hidden');
+    v.play().catch(() => {});
+  }
+  function closePreview() {
+    const v = $('previewVideo');
+    v.pause(); v.removeAttribute('src'); v.load();
+    $('previewModal').classList.add('hidden');
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  }
+  $('previewClose').onclick = closePreview;
+  $('previewModal').addEventListener('click', e => {
+    if (e.target === $('previewModal')) closePreview();
+  });
+
+  $('allBtn').onclick = async () => {
+    if (!state || !state.parts) return;
+    if (state.demo) { toast('Demo mode ပါ — တကယ် Download ဆွဲဖို့ ကိုယ့်ဗီဒီယို ရွေးပေးပါ'); return; }
+    toast('အပိုင်းအားလုံး Download စပါပြီ — Browser က မေးရင် "Allow multiple downloads" နှိပ်ပေးပါ');
+    for (const part of state.parts) {
+      downloadBlob(partBlob(part), `${part.index}.mp4`);
+      await new Promise(r => setTimeout(r, 400));
+    }
+  };
+
+  $('zipBtn').onclick = async () => {
+    if (!state || !state.parts) return;
+    if (state.demo) { toast('Demo mode ပါ — တကယ် Download ဆွဲဖို့ ကိုယ့်ဗီဒီယို ရွေးပေးပါ'); return; }
+    const btn = $('zipBtn');
+    btn.disabled = true;
+    $('progWrap').classList.remove('hidden');
+    $('progLabel').classList.remove('hidden');
+    try {
+      const entries = state.parts.map(p => ({ name: `${p.index}.mp4`, blob: partBlob(p) }));
+      const zip = await SplitterEngine.zipBlobs(entries, frac => {
+        $('progFill').style.width = (frac * 100).toFixed(1) + '%';
+        $('progLabel').textContent = `ZIP ထုပ်နေပါတယ်… ${(frac * 100).toFixed(0)}%`;
+      });
+      const base = state.name.replace(/\.[^.]+$/, '') || 'video';
+      downloadBlob(zip, `${base}_parts.zip`);
+      toast('ZIP Download စပါပြီ ');
+    } catch (err) {
+      toast('ZIP ထုပ်တာ မအောင်မြင်ပါ — အပိုင်းတစ်ခုချင်း Download ဆွဲကြည့်ပါ');
+    } finally {
+      btn.disabled = false;
+      setTimeout(() => {
+        $('progWrap').classList.add('hidden');
+        $('progLabel').classList.add('hidden');
+        $('progFill').style.width = '0%';
+      }, 1500);
+    }
+  };
+
+  $('customBtn').onclick = () => {
+    const min = parseFloat($('customMin').value);
+    if (!(min > 0)) { toast('မိနစ် အရေအတွက် ထည့်ပေးပါ (ဥပမာ 15)'); return; }
+    selectPartSeconds(min * 60, min);
+  };
+  $('customMin').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('customBtn').click();
+  });
+
+  async function handleFile(file) {
+    hideError();
+    if (!file) return;
+    if (file.size > MAX_BYTES) {
+      showError(`ဖိုင်က ${fmtSize(file.size)} ရှိလို့ 1.5 GB limit ထက် ကျော်နေပါတယ်။ ` +
+        `ပိုသေးတဲ့ ဖိုင် ရွေးပေးပါ။`);
+      return;
+    }
+    toast('ဗီဒီယို စစ်နေပါတယ်…');
+    await paint();
+    try {
+      const t0 = performance.now();
+      const info = await SplitterEngine.parseFile(file);
+      console.log('[splitter] parse ms =', Math.round(performance.now() - t0));
+      state = {
+        demo: false, info, file, name: file.name,
+        durationSec: info.durationSec, sizeBytes: file.size,
+        width: info.width, height: info.height, parts: null, blobs: new Map(),
+      };
+      // No auto thumbnail: seeking/decoding a big file just for a
+      // thumbnail can freeze the tab on weaker machines.
+      $('thumb').innerHTML = 'MP4';
+      showWork();
+      toast('အဆင်သင့်ဖြစ်ပါပြီ  တစ်ပိုင်းလျှင် မိနစ် ရွေးပေးပါ');
+    } catch (err) {
+      const messages = {
+        NOT_MP4: 'ဒီဖိုင်က MP4 / MOV မဟုတ်ပါ။ MKV / WEBM ဆိုရင် MP4 အရင် ပြောင်းပြီး ပြန်ထည့်ပေးပါ။',
+        FRAGMENTED: 'ဒီ MP4 က Fragmented MP4 ဖြစ်နေလို့ Turbo engine နဲ့ ဖြတ်မရသေးပါ။ ' +
+          'သာမန် MP4 အဖြစ် Remux လုပ်ပြီးမှ ပြန်ထည့်ပေးပါ။',
+        ENCRYPTED: 'ဒီဖိုင်က ကာကွယ်ထားတဲ့ (DRM) ဗီဒီယို ဖြစ်နေလို့ ဖြတ်မရပါ။',
+        NO_TRACKS: 'ဗီဒီယို Track ရှာမတွေ့ပါ။ ဖိုင် ပျက်နေတာ ဖြစ်နိုင်ပါတယ်။',
+        MOOV_TOO_BIG: 'ဖိုင် အချက်အလက် (moov) အရမ်းကြီးနေလို့ ဖတ်မရပါ။',
+      };
+      showError(messages[err.message] || 'ဖိုင်ဖတ်တာ မအောင်မြင်ပါ။ MP4 ဖိုင် ဟုတ်/မဟုတ် စစ်ပေးပါ။');
+    }
+  }
+
+  const drop = $('dropZone'), input = $('fileInput');
+  drop.onclick = () => input.click();
+  drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') input.click(); };
+  input.onchange = () => handleFile(input.files[0]);
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
+    e.preventDefault(); drop.classList.add('over');
+  }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => {
+    e.preventDefault(); drop.classList.remove('over');
+  }));
+  drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
+  document.addEventListener('dragover', e => e.preventDefault());
+  document.addEventListener('drop', e => e.preventDefault());
+
+  $('changeBtn').onclick = resetToUpload;
+  $('demoBtn').onclick = () => {
+    hideError();
+    state = {
+      demo: true, name: 'AChan_Demo_MovieRecap_1Hour.mp4',
+      durationSec: 3600, sizeBytes: Math.round(1.2 * 1073741824),
+      width: 1920, height: 1080, parts: null, blobs: new Map(),
+    };
+    $('thumb').innerHTML = 'MP4';
+    showWork();
+  };
+})();
+</script>
+</body>
+</html>
